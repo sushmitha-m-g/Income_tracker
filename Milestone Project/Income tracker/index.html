@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Income &amp; Expense Tracker</h1>
+    <p>Record your money in and out, and see where you stand.</p>
+    <button type="button" class="btn theme-btn" id="theme-toggle">Dark mode</button>
+  </header>
+
+  <main class="container">
+
+    <section class="summary-section" aria-label="Financial summary">
+      <div class="summary-card income-card">
+        <h2>Total Income</h2>
+        <p class="summary-value" id="total-income">0</p>
+      </div>
+
+      <div class="summary-card expense-card">
+        <h2>Total Expenses</h2>
+        <p class="summary-value" id="total-expenses">0</p>
+      </div>
+
+      <div class="summary-card balance-card">
+        <h2>Available Balance</h2>
+        <p class="summary-value" id="available-balance">0</p>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add Transaction</h2>
+
+      <form id="transaction-form" novalidate>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input type="text" id="description" name="description" placeholder="e.g. Monthly salary">
+          <p class="error-message" id="description-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Amount</label>
+          <input type="number" id="amount" name="amount" min="0.01" step="0.01" placeholder="e.g. 500">
+          <p class="error-message" id="amount-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Transaction Type</label>
+          <select id="type" name="type">
+            <option value="">-- Select type --</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <p class="error-message" id="type-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">-- Select category --</option>
+            <option value="Salary">Salary</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+          <p class="error-message" id="category-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date">
+          <p class="error-message" id="date-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="add-button">Add Transaction</button>
+        <p class="form-message" id="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="history-header">
+        <h2 id="history-heading">Transaction History</h2>
+
+        <div class="filter-buttons" role="group" aria-label="Filter transactions">
+          <button type="button" class="btn filter-btn active" data-filter="all" id="filter-all">All</button>
+          <button type="button" class="btn filter-btn" data-filter="income" id="filter-income">Income</button>
+          <button type="button" class="btn filter-btn" data-filter="expense" id="filter-expense">Expenses</button>
+        </div>
+      </div>
+
+      <p class="empty-state" id="empty-state">
+        No transactions yet. Add your first income or expense above to get started.
+      </p>
+
+      <ul class="transaction-list" id="transaction-list"></ul>
+    </section>
+
+    <section class="extras-section" aria-labelledby="extras-heading">
+      <h2 id="extras-heading">Reports and Tools</h2>
+
+      <div class="extra-block">
+        <h3>Expenses by Category</h3>
+        <p class="empty-state" id="category-empty">No expenses recorded yet.</p>
+        <ul class="category-list" id="category-list"></ul>
+      </div>
+
+      <div class="extra-block">
+        <h3>Balance in Another Currency</h3>
+        <div class="inline-controls">
+          <label for="currency-select">Show balance in</label>
+          <select id="currency-select">
+            <option value="USD">US Dollar (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="GBP">British Pound (GBP)</option>
+            <option value="JPY">Japanese Yen (JPY)</option>
+          </select>
+        </div>
+        <p class="extra-message" id="currency-result"></p>
+        <p class="error-message" id="currency-error"></p>
+        <p class="extra-note">Rates from frankfurter.app. Transactions are treated as Indian Rupees (INR).</p>
+      </div>
+
+      <div class="extra-block">
+        <h3>Export</h3>
+        <button type="button" class="btn btn-primary" id="export-button">Export CSV</button>
+        <p class="extra-message" id="export-message"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Income &amp; Expense Tracker &middot; </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
